@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="{{ url_for('static', filename='icons8-facebook-ios-16-filled-32.png') }}" rel="icon">
+    <link href="{{ url_for('static', filename='icons8-facebook-ios-16-filled-96.png') }}" rel="icons8-facebook-ios-16-filled-96.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KyZXEAg3QhqLMpG8r+8fhAXLRk2vvoC2f3B09zVXn8CA5QIVfZOJ3BCsw2P0p/We" crossorigin="anonymous">
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <title>InstaVerify</title>
+ 
+    <style>
+      .blue-fade {
+        width: 100%;
+        height: 60vh; 
+        background: linear-gradient(to bottom, #00bcd4, rgba(16, 89, 185, 0) 100%);
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1; 
+      }
+
+
+      .content-overlap {
+        position: relative;
+        z-index: 1; 
+        margin-top: -50px; 
+      }
+
+
+      .feedback-btn-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+      }
+
+
+      .feedback-msg {
+        margin-top: 15px;
+        text-align: center;
+        color: green;
+        font-weight: bold;
+      }
+
+
+      .btn-feedback {
+        background: #1059b9;
+        color: white;
+      }
+
+
+      .btn-feedback:hover {
+        background: #084a9b;
+      }
+
+
+      .prediction-text {
+        margin-top: 15px;
+        font-size: 1.2em;
+        text-align: center;
+        font-weight: bold;
+        color: #333;
+      }
+    </style>
+  </head>
+
+
+  <body class="bg-gray-200">
+    <header class="text-white-100 body-font -my-8">
+      <div style="position: relative; top: 15px; right: 50px;" class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
+        <a class="flex title-font font-medium items-center text-gray-900 mb-4 md:mb-0">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" class="w-10 h-10 text-white p-2 bg-blue-500 rounded-full" viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+          </svg>
+          <span class="ml-3 text-3xl">InstaVerify : Misinformation Identification</span>
+        </a>
+        <nav style="position: relative; bottom: 13px; left:100px;" class="md:ml-auto flex flex-wrap items-center text-base justify-center">
+          <a href="/" class="mr-5 hover:text-red-900">Home</a>
+          <a href="/predict" class="mr-5 hover:text-red-900">Prediction</a>
+          <a href="#" class="mr-5 hover:text-red-900">Contact us</a>
+        </nav>
+      </div>
+    </header>
+
+
+    <div class="blue-fade"></div> 
+
+
+    <hr><hr>
+
+
+    <section class="content-overlap text-gray-600 body-font -my-8">
+      <div class="container px-5 py-24 mx-auto">
+        <div class="flex flex-col text-center w-full mb-20">
+          <h2 style="font-size:medium;" class="text-xs text-red-600 tracking-widest font-medium title-font mb-1">Machine learning project</h2>
+          <h1 class="sm:text-3xl text-2xl font-medium title-font mb-4 text-gray-900">Misinformation Detection</h1>
+          <p class="lg:w-2/3 mx-auto leading-relaxed text-base text-gray-900">Misinformation Detection using Machine Learning is a project aimed at leveraging
+            machine learning algorithms to identify and classify news articles as either "Real" or "Fake." The system is built on a trained
+             model that uses natural language processing (NLP) techniques to analyze news content. The model is designed to evaluate
+              both text-based inputs and images containing news headlines. 
+              By providing real-time feedback on whether news is fake or not, this project seeks to contribute to combating the 
+              spread of misinformation and ensuring that individuals receive accurate information in today's digital world.</p>
+        </div>
+        <br>
+        <p style="font-weight:500; text-align: center; position: relative; bottom: 75px;" class="text-primary"><b>{{prediction_text}}</b></p>
+        {% if feedback_msg %}<p style="font-weight:500; text-align: center; position: relative; bottom: 75px;" class="feedback-msg"><b>{{ feedback_msg }}</b></p>{% endif %}
+        <!-- Prediction Form -->
+        <div style="position: relative;bottom: 75px;" class="center">
+          <form action="/predict" method="POST" class="mb-4">
+            <!-- Textbox -->
+            <label for="news" class="form-label">Enter news headlines</label>
+            <input type="text" class="form-control" id="news" name="news" aria-describedby="newsHelp" required>
+            
+            <!-- Predict and Feedback Buttons -->
+            <div class="feedback-btn-container">
+              <button style="height: 45px; width: 110px; background: #1059b9;" type="submit" class="btn btn-primary">
+                Predict
+              </button>
+
+
+              <button type="button" class="btn btn-feedback" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                Feedback
+              </button>
+            </div>
+          </form>
+
+
+          <!-- Launch Widget -->
+          <form action="/launch_widget" method="POST" class="mb-4">
+            <button style="height: 45px; width: 170px; background: #1059b9;" type="submit" class="inline-flex text-white bg-blue-500 border-0 py-2 px-6 focus:outline-none hover:bg-blue-600 rounded text-lg">
+              Launch Widget
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Feedback Modal -->
+    <div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="feedbackModalLabel">Provide Feedback</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form method="POST" action="/feedback">
+              <label for="title" class="form-label">Enter Title:</label>
+              <input type="text" class="form-control" name="title" required>
+
+
+              <label for="author" class="form-label">Enter Author:</label>
+              <input type="text" class="form-control" name="author" required>
+
+
+              <label for="feedback" class="form-label mt-3">Is this fake or real news?</label>
+              <button class="btn btn-success mt-2" type="submit" name="feedback" value="True">Real News</button>
+              <button class="btn btn-danger mt-2" type="submit" name="feedback" value="False">Fake News</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous"></script>
+  </body>
+</html>
